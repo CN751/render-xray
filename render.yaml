@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: xray-ws
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: WSPATH
+        value: /ray
+      - key: UUID
+        sync: false
